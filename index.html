@@ -905,11 +905,19 @@
       filter: blur(1px)
     }
 
+    .exp-number,
+    .skill-num,
+    .project-num {
+      width: fit-content;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
     .exp-number {
       font-size: clamp(3rem, 7vw, 5rem);
       font-weight: 800;
-      color: transparent;
-      -webkit-text-stroke: 1.5px rgba(14, 19, 48, .1);
       line-height: 1;
       margin-bottom: 12px
     }
@@ -1023,8 +1031,6 @@
     .skill-num {
       font-size: 2.8rem;
       font-weight: 800;
-      color: transparent;
-      -webkit-text-stroke: 2px rgba(14, 19, 48, .08);
       line-height: 1;
       margin-bottom: 8px
     }
@@ -1137,8 +1143,6 @@
     .project-num {
       font-size: 2.4rem;
       font-weight: 800;
-      color: transparent;
-      -webkit-text-stroke: 1.5px rgba(14, 19, 48, .08);
       line-height: 1;
       margin-bottom: 8px
     }
