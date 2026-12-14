@@ -247,7 +247,8 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      pointer-events: none
+      pointer-events: none;
+      opacity: .28
     }
 
     /* ========== NAVBAR ========== */
@@ -775,9 +776,9 @@
 
     .about-text p {
       font-size: clamp(.95rem, 1.6vw, 1.05rem);
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.8;
-      color: #444468;
+      color: #36395a;
       margin-bottom: 1.2rem
     }
 
@@ -2313,7 +2314,7 @@
         if (!isTouchDevice) {
           document.addEventListener('mousemove', function (e) { mouseX = (e.clientX / window.innerWidth - .5) * 2; mouseY = (e.clientY / window.innerHeight - .5) * 2 });
         }
-        var ambient = new THREE.AmbientLight(0xffffff, 0.5); scene.add(ambient);
+        var ambient = new THREE.AmbientLight(0xffffff, 0.95); scene.add(ambient);
         var keyLight = new THREE.DirectionalLight(0xfff0e0, 0.8); keyLight.position.set(5, 8, 5); scene.add(keyLight);
         var blueLight = new THREE.PointLight(0x0ea5e9, 0.6, 30); blueLight.position.set(-8, 4, 6); scene.add(blueLight);
         var violetLight = new THREE.PointLight(0x7c3aed, 0.5, 30); violetLight.position.set(8, -3, 8); scene.add(violetLight);
