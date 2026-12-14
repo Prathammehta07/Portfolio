@@ -390,20 +390,25 @@
       margin-bottom: 1.2rem
     }
 
-    .hero-name-line {
-      overflow: hidden;
-      display: block
-    }
-
     .hero-name {
       font-size: clamp(3rem, 7.5vw, 5.8rem);
       font-weight: 800;
       letter-spacing: -.04em;
-      line-height: 1.05
+      line-height: 1.08
     }
 
-    .hero-name span {
+    .hero-name .hero-name-line {
+      overflow: hidden;
+      display: block;
+      padding-bottom: .04em
+    }
+
+    .hero-name .hero-name-line span {
       display: inline-block
+    }
+
+    #hero-last {
+      color: #000000
     }
 
     .hero-desc {
@@ -1763,7 +1768,7 @@
           <div class="hero-eyebrow sr">AI & Software Development Engineer &middot; Navsari, India</div>
           <h1 class="hero-name">
             <span class="hero-name-line">PRATHAM</span>
-            <span class="hero-name-line gradient-text" id="hero-last">MEHTA</span>
+            <span class="hero-name-line" id="hero-last">MEHTA</span>
           </h1>
           <p class="hero-desc sr">
             <span class="gradient-text">AI &amp; Software Development Engineer</span> passionate about building
@@ -2408,8 +2413,9 @@
 
       /* ===== HERO NAME ANIMATION ===== */
       function animateHeroName() {
+        if (reducedMotion) return;
         var spans = document.querySelectorAll('.hero-name-line');
-        spans.forEach(function (line) {
+        spans.forEach(function (line, lineIdx) {
           var text = line.textContent;
           line.textContent = '';
           var chars = text.split('').map(function (c) {
@@ -2428,7 +2434,7 @@
               s.style.opacity = '1';
               s.style.transform = 'translateY(0) rotate(0deg)';
               s.style.filter = 'blur(0)';
-            }, 100 + i * 60);
+            }, 100 + lineIdx * 120 + i * 55);
           });
         });
       }
